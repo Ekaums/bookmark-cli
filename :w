@@ -1,0 +1,27 @@
+# bookmark-cli
+
+## User-level requirements
+- Add a bookmark: a tag associated w/ a dir
+    Accept relative paths, absolute paths
+- List bookmarks
+- Delete bookmarks
+- Search bookmarks
+
+- Add functionality for saving files? which are opened when navigated to
+
+
+## Engineering requirements
+- ✅ Intake/validate cli input 
+- Validate args: 
+    paths exist for adding
+    tags exist for jumping to
+
+- Save the bookmarks somewhere, persist across usage
+- Duplicates
+
+Add unit tests
+
+Similar thing
+https://github.com/iced-penguin/bookmark-cli
+
+

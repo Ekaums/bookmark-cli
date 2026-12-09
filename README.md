@@ -1,23 +1,38 @@
 # bookmark-cli
 
 ## User-level requirements
-- Add a bookmark: a tag associated w/ a path
-    Accept relative paths, absolute paths
+- Add a bookmark: a tag associated w/ a dir
+- Jump to a bookmark
 - List bookmarks
 - Delete bookmarks
 - Search bookmarks
 
+- Nicer user error messages (not panicking)
+- Add functionality for saving files? which are opened when navigated to
+
+- Debug log
+
 
 ## Engineering requirements
-- Save the bookmarks somewhere, persist across usage
-- Validate usage (paths exist)
-- Duplicates
+- ✅ Intake/validate cli parsing (clap)
 
-Add unit tests
+- Validate args: 
+    ✅ paths exist (adding bookmarks)
+    tags exist (jumping/deleting bookmarks)
+    don't add duplicate tags (adding bookmarks)
+
+- Save the bookmarks somewhere, persist across calls
+
+- How to handle dangling tags (fp moves?)
+
+- Unit tests
+
+
+## TODO
+- Refactor
+
 
 Similar thing
 https://github.com/iced-penguin/bookmark-cli
 
 
-v1:
-intake/validate cli parsing

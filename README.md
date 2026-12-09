@@ -20,4 +20,4 @@ https://github.com/iced-penguin/bookmark-cli
 
 
 v1:
-intake/validate user input
+intake/validate cli parsing

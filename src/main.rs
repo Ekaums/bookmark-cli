@@ -9,17 +9,20 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    Add,
+    /// Add a bookmark
+    Add { tag: String, path: String },
+    /// List bookmarks
     List,
-    Delete,
+    /// Delete a bookmark
+    Delete { tag: String },
 }
 
 fn main() {
     let cli = Cli::parse();
 
     match cli.command {
-        Command::Add => println!("Tryna add"),
+        Command::Add { path, tag } => println!("Tryna add {tag} for {path}"),
         Command::List => println!("Tryna list"),
-        Command::Delete => println!("Tryna delete"),
+        Command::Delete { tag } => println!("Tryna delete {tag}"),
     }
 }

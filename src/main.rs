@@ -1,7 +1,9 @@
 use clap::Parser;
 use clap::Subcommand;
+use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
+use std::path::PathBuf;
 
 #[derive(Parser)]
 struct Cli {
@@ -25,14 +27,24 @@ fn main() {
     match cli.command {
         Command::Add { tag, path } => {
             println!("Tryna add {tag} for {path}");
-            add(&tag, &path)
+            add(tag, &path)
         }
         Command::List => println!("Tryna list"),
         Command::Delete { tag } => println!("Tryna delete {tag}"),
     }
 }
 
-fn add(tag: &str, path: &str) {
+fn add(tag: String, path: &str) {
+    let full_path = construct_path(path);
+    let mut bm = load_bookmarks();
+
+    bm.insert(tag, full_path);
+
+    let json = serde_json::to_string_pretty(&bm).expect("Failed to serialize bookmarks");
+    fs::write(bookmarks_path(), json).expect("Failed to write to bookmarks file");
+}
+
+fn construct_path(path: &str) -> String {
     let path = Path::new(&path);
 
     if !path.exists() {
@@ -42,5 +54,19 @@ fn add(tag: &str, path: &str) {
     }
 
     let full_path = fs::canonicalize(&path).expect("Failed to canonicalize path");
-    println!("Full path: {}", full_path.display());
+
+    full_path.to_string_lossy().to_string() // TODO: return pathBuf instead?
+}
+
+fn load_bookmarks() -> HashMap<String, String> {
+    // TODO: detecting if dir deleted unexpectedly?
+    match fs::read_to_string(bookmarks_path()) {
+        Ok(text) => serde_json::from_str(&text).unwrap_or_default(),
+        Err(_) => HashMap::new(),
+    }
+}
+
+fn bookmarks_path() -> PathBuf {
+    let home = std::env::var("HOME").expect("HOME not set");
+    Path::new(&home).join(".bookmarks")
 }

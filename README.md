@@ -29,7 +29,7 @@
 
 
 ## TODO
-- Refactor into seperate files
+- Refactor into separate files
 
 
 Similar thing

@@ -38,6 +38,10 @@ fn add(tag: String, path: &str) {
     let full_path = construct_path(path);
     let mut bm = load_bookmarks();
 
+    if bm.contains_key(&tag) {
+        println!("Tag {tag} already exists!");
+    }
+
     bm.insert(tag, full_path);
 
     let json = serde_json::to_string_pretty(&bm).expect("Failed to serialize bookmarks");
